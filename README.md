@@ -1,6 +1,6 @@
 # Student Management System
 
-A lightweight single-page web application for practicing **manual testing** skills—such as form validation, CRUD operations, search/filtering, negative testing, and UI checks—supplemented lightly with AI tools to speed up test design and documentation.
+A lightweight single-page web application for practicing **manual testing** skills—such as form validation, CRUD operations, search/filtering, negative testing, and UI checks—supplemented lightly with AI tools to speed up test case creation, scenario brainstorming, and bug report writing.
 
 ---
 
@@ -14,6 +14,9 @@ A lightweight single-page web application for practicing **manual testing** skil
 - **Form Controls:** `Add Student` and `Clear` buttons
 - **Student Records Table:** Displays `Name`, `Email`, `Phone`, `Course`, and `Actions` (shows *"No student records available."* when empty)
 - **Search Bar:** Filters records by name, email, or course
+- **AI-Assisted Testing:**
+  - **Bug Report Writing:** Turn rough testing observations into structured bug reports (Title, Severity, Steps to Reproduce, Expected vs. Actual).
+  - **Test Case & Scenario Creation:** Generate positive, negative, boundary, and end-to-end test cases and scenarios.
 
 ---
 
@@ -41,13 +44,4 @@ Test how the application handles invalid, unexpected, or abusive inputs to ensur
 | ID | Module | Negative Test Scenario | Expected Result |
 | :--- | :--- | :--- | :--- |
 | NT-01 | Required Fields | Enter only spaces (`   `) in `Student Name` or `Course` and submit. | Whitespace is trimmed; submission is blocked with a validation message. |
-| NT-02 | Email Format | Enter invalid emails: `user@`, `@domain.com`, `user name@mail.com`, `user@domain`. | Form rejects the email and prevents adding the record. |
-| NT-03 | Phone Number | Enter letters (`abcde`), symbols (`!@#$%`), or an overly short/long number (`12`, `999999999999999999`). | Verify whether invalid phone input is rejected or flagged as expected. |
-| NT-04 | Duplicate Data | Submit the exact same student record (same name and email) twice. | App either blocks the duplicate or handles it clearly without crashing. |
-| NT-05 | XSS / Script Injection | Enter `<script>alert('XSS')</script>` or `<img src=x onerror=alert(1)>` in any field. | Input is rendered as plain text (escaped); no script executes. |
-| NT-06 | SQL / Special Chars | Enter `' OR '1'='1` or emojis/unicode characters in Name, Course, or Search. | App handles input safely without breaking the table or search filter. |
-| NT-07 | Search Bar | Search for a non-existent value (e.g., `zzzzz999`) or special characters (`%%%`). | Table shows *"No student records available."* without throwing console errors. |
-| NT-08 | Clear Button | Click `Clear` when the form is already empty. | Nothing breaks; no errors or unexpected state changes occur. |
-
----
-
+| NT-02 | Email Format | Enter invalid emails: `user@`, `@domain.com`, `user name@mail.com`, `user@domain`. | Form rejects
