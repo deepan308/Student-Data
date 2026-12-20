@@ -51,15 +51,3 @@ Test how the application handles invalid, unexpected, or abusive inputs to ensur
 
 ---
 
-### Sample AI Prompts
-
-```text
-# 1. Generate boundary & negative test data
-"Give me 5 valid and 5 invalid email/phone inputs to manually test a Student Management form."
-
-# 2. Polish a bug report
-"Rewrite these notes into a concise QA bug report with Title, Severity, Steps to Reproduce, Expected, and Actual:
-[paste your raw observation here]"
-
-# 3. Expand negative test coverage
-"List 5 negative and security test ideas (like XSS or whitespace bypass) for a Student Management web form."
